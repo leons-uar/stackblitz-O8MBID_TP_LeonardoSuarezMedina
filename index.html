@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Analisis de seis años de telemetría sobre la Prestacion del Servicio de Energia en las ZNI</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f5f7f5;
+        --card: #ffffff;
+        --ink: #17262e;
+        --ink-soft: #45585f;
+        --petrol: #2c6e8f;
+        --amber: #e09a10;
+        --line: #d8ded9;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 1.06rem;
+        line-height: 1.65;
+      }
+      main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 5rem; }
+
+      /* ---------- Cabecera ---------- */
+      header.hero {
+        border-bottom: 3px solid var(--ink);
+        padding: 3.5rem 0 1.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .telemetry-tag {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--petrol);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .telemetry-tag::before {
+        content: "";
+        width: 9px; height: 9px; border-radius: 50%;
+        background: var(--amber);
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) { .telemetry-tag::before { animation: none; } }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+      h1 {
+        font-family: "Archivo", sans-serif;
+        font-variation-settings: "wdth" 112;
+        font-weight: 780;
+        font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+        line-height: 1.08;
+        margin: 0 0 1.1rem;
+        letter-spacing: -0.015em;
+      }
+      .byline { font-family: var(--mono); font-size: 0.86rem; color: var(--ink-soft); margin: 0.2rem 0; }
+      .byline a { color: var(--petrol); }
+
+      /* ---------- Secciones ---------- */
+      section { margin: 3.2rem 0; }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin: 0 0 0.3rem;
+      }
+      h2 {
+        font-family: "Archivo", sans-serif;
+        font-variation-settings: "wdth" 108;
+        font-weight: 700;
+        font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+        margin: 0 0 1rem;
+        line-height: 1.15;
+      }
+      h3 {
+        font-family: "Archivo", sans-serif;
+        font-weight: 650;
+        font-size: 1.12rem;
+        margin: 2.2rem 0 0.6rem;
+      }
+      p { margin: 0 0 1rem; }
+      a { color: var(--petrol); text-underline-offset: 2px; }
+      b, strong { color: var(--ink); }
+
+      ol.preguntas { counter-reset: q; list-style: none; padding: 0; margin: 1.2rem 0; }
+      ol.preguntas li {
+        counter-increment: q;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--petrol);
+        padding: 0.85rem 1rem 0.85rem 3.2rem;
+        margin-bottom: 0.6rem;
+        position: relative;
+        font-weight: 600;
+      }
+      ol.preguntas li::before {
+        content: "P" counter(q);
+        position: absolute; left: 0.9rem; top: 0.95rem;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--amber);
+      }
+
+      /* ---------- Figuras ---------- */
+      figure.viz {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1rem;
+        margin: 1.6rem 0 0.9rem;
+        overflow: hidden;
+      }
+      figure.viz iframe { max-width: 100%; }
+      figcaption {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        margin-top: 0.6rem;
+        border-top: 1px dashed var(--line);
+        padding-top: 0.55rem;
+      }
+      .obs {
+        border-left: 4px solid var(--amber);
+        background: #fdf6e7;
+        padding: 0.8rem 1rem;
+        margin: 0.8rem 0 1.4rem;
+      }
+      .obs .obs-label {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #9a6b06;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .nota-datos {
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+        border: 1px dashed var(--line);
+        padding: 0.7rem 0.9rem;
+        margin: 1rem 0;
+      }
+      .center { text-align: center; }
+      footer {
+        border-top: 3px solid var(--ink);
+        margin-top: 4rem;
+        padding-top: 1rem;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="telemetry-tag">Telemetría CNM · IPSE · Enero 2020 — Enero 2026</p>
+        <h1>Seis años de telemetría en las ZNI de Colombia: ¿cómo evoluciona la prestación del servicio de energía eléctrica en las ZNI?</h1>
+        <p class="byline">Autor: Leonardo Suarez Medina · ID: 1005342879</p>
+        <p class="byline">Asignatura: 08MBID — Visualización de Datos · Máster Oficial en Big Data y Ciencia de Datos</p>
+        <p class="byline">URL: <a href="https://stackblitzstartershrrngc9z-n1eu--8080--87cf54cd.local-corp.webcontainer.io" target="_blank" rel="noopener">Trabajo Práctico de Leonardo SM</a></p>
+      </header>
+
+      <section id="introduccion">
+        <p class="eyebrow">01 · Contexto</p>
+        <h2>Introducción</h2>
+        <p>
+          El <a href="https://ipse.gov.co/cnm/" target="_blank" rel="noopener">Centro Nacional de Monitoreo (CNM)</a> es un área misional del <a href="https://ipse.gov.co/" target="_blank" rel="noopener">Instituto de Planificación y Promoción de Soluciones Energéticas para las Zonas No Interconectadas (IPSE)</a>, a su vez, el IPSE es una entidad pública adcrita al <a href="https://www.minenergia.gov.co/es/" target="_blank" rel="noopener">Ministerio de Minas y Energía</a> de Colombia.
+          La función principal del CNM es realizar el monitoreo y seguimiento de la prestación del servicio de energía eléctrica en las Zonas No Interconectadas (ZNI), velando por asegurar la calidad y continuidad del servicio y proporcionando información oportuna sobre parámetros eléctricos para la toma de decisiones no solo en el sector minero-enérgetico, sino de las entidades públicas y empresas privadas interesadas en el desarrollo de las ZNI.
+          Para ello, el CNM instala en las centrales de generación de cada localidad ZNI sistemas de telemetría: sistemas de telecomunicaciones en conjunto con sistemas de medición de variables eléctricas y energéticas (energía activa demandada, energía reactiva demandada, voltajes y corrientes en las fases A, B y C, frecuencia y factor de potencia).
+        </p>
+        <p>
+          Según la <a href="https://creg.gov.co/" target="_blank" rel="noopener">CREG</a>, <b>las Zonas No Interconectadas son áreas del país que no están conectadas al Sistema Interconectado Nacional (SIN) y dependen de sistemas energéticos autónomos, principalmente diésel y fuentes renovables.</b> Las ZNI incluyen cabeceras municipales, centros poblados (corregimientos) y localidades menores (caseríos) que no reciben electricidad a través del SIN, conforme a la Ley 855 de 2003 y la Ley 143 de 1994. Estas zonas abarcan aproximadamente el 52&nbsp;% del territorio nacional, con cerca de 1600 localidades identificadas a enero de 2026.
+        </p>
+      </section>
+
+      <section id="datos">
+        <p class="eyebrow">02 · Los datos</p>
+        <h2>El dataset y su representatividad</h2>
+        <p>
+          En cumplimiento de la política pública de datos abiertos, el CNM publica los datos de telemetría con tasa de muestreo mensual, desde enero de 2020 hasta enero de 2026, en el portal <b><a href="https://www.datos.gov.co/" target="_blank" rel="noopener">Datos Abiertos de Colombia</a></b>.
+          Allí puede consultarse públicamente el dataset sobre la <a href="https://www.datos.gov.co/Minas-y-Energ-a/Estado-de-la-prestaci-n-del-servicio-de-energ-a-en/3ebi-d83g/data_preview" target="_blank" rel="noopener">Prestación del Servicio de Energía Eléctrica en las ZNI de Colombia</a>, que reporta mes a mes más de 80 localidades con variables de energía activa, energía reactiva, potencia máxima, demanda máxima y horas promedio diarias de prestación del servicio.
+        </p>
+        <p>
+          El siguiente cuadro de mando interactivo, desarrollado en <a href="https://www.microsoft.com/es-es/power-platform/products/power-bi" target="_blank" rel="noopener">Microsoft Power BI</a>, sirve como contexto del universo de datos: permite filtrar y explorar las localidades ZNI sobre el mapa y ver la relación entre los marcadores y los demás gráficos (tipo de medición, clasificación político-administrativa y usuarios).
+        </p>
+
+        <figure class="viz">
+          <div class="center">
+            <iframe title="LeonardoSM_PowerBI_DashBoardCNM" width="1024" height="612" src="https://app.powerbi.com/view?r=eyJrIjoiMWE4ZDUzMWEtNzBhMi00YjRiLWE2NGItZjg4M2Y1MzUzZGUxIiwidCI6ImU0MzcwMGMzLTAwNzktNDczNS05MjZkLWI4MjM0MGNhMjgwNCIsImMiOjR9&pageName=d456f65e738feeefd0a6" frameborder="0" allowFullScreen="true"></iframe>
+          </div>
+          <figcaption>Fig. 1 — Cuadro de mando interactivo (Power BI): Localidades ZNI de Colombia según tipo de medición, clasificación político-administrativa y usuarios. Fuente: Elaboración propia con datos del CNM–IPSE.</figcaption>
+        </figure>
+
+        <div class="obs">
+          <span class="obs-label">Observación</span>
+          El CNM ha instalado sistemas de telemetría en el 11,55&nbsp;% de las localidades ZNI de Colombia, lo cual parece poco; sin embargo, el gráfico de columnas «Usuarios por tipo de medición» muestra que con esos sistemas el CNM cubre <b>más del 50&nbsp;% de los usuarios</b> de todas las ZNI.
+          La telemetría se ha priorizado en las localidades más grandes (cabeceras municipales y centros poblados), por lo que el dataset, aunque no es representativo del número de localidades, <b>sí es representativo de la demanda de energía y de los usuarios</b> de las ZNI del país.
+          <i>Debido a los sobrecostos de los sistemas de medición y a los sobrecostos en las mensualidades de los servicios de telecomunicaciones en VSAT, Starlink y Celular, el CNM tiene por premisa instalar los sistemas de telemetría en las localidades con mayor participación energética y de usuarios.</i>
+        </div>
+      </section>
+
+      <section id="objetivos">
+        <p class="eyebrow">03 · Objetivos</p>
+        <h2>Preguntas de negocio</h2>
+        <p>
+          El objetivo de este trabajo es contar, únicamente mediante visualizaciones de datos apoyadas en breves observaciones, la historia de la evolución de la prestación del servicio de energía eléctrica en las ZNI durante los seis años de telemetría publicados. El análisis pretende responder a las siguientes preguntas:
+        </p>
+        <ol class="preguntas">
+          <li>¿Cómo evoluciona la demanda de energía en las ZNI y en qué territorios crece o decrece?</li>
+          <li>¿Mejora la disponibilidad del servicio (horas promedio diarias de prestación) y se cierra la brecha entre departamentos?</li>
+          <li>¿Cómo evoluciona la calidad de la energía y el rendimiento de los sistemas de generación, observados a través del factor de potencia?</li>
+        </ol>
+
+        <h3>Audiencia</h3>
+        <p>
+          Este análisis va dirigido principalmente al IPSE–CNM, al Ministerio de Minas y Energía y a los prestadores del servicio en las ZNI, como insumo para la priorización de inversiones y el seguimiento de la calidad del servicio. No obstante, al apoyarse exclusivamente en visualizaciones con observaciones breves, puede ser interpretado por entes territoriales, academia y público general.
+        </p>
+
+        <h3>Metodología y decisiones sobre los datos</h3>
+        <p>
+          Los datos mensuales por localidad se agregaron por departamento y por año mediante tablas dinámicas. Dado que 2026 solo cuenta con el mes de enero, <b>todos los análisis anuales se limitan al periodo 2020–2025</b>; los datos de enero de 2026 se utilizan únicamente en cortes mensuales.
+          El factor de potencia agregado se calculó a partir de la relación entre la energía activa y reactiva, dado que el dataset original no dispone de la variable. Finalmente, el Archipiélago de San Andrés y Providencia, con solo dos localidades, concentra una demanda de energía de un orden de magnitud superior al resto de departamentos; por ello, en los gráficos de comparación entre departamentos se privilegian las variaciones porcentuales y las selecciones «top-ranking», declarando siempre esta particularidad en las observaciones.
+        </p>
+      </section>
+
+      <section id="resultados">
+        <p class="eyebrow">04 · Resultados</p>
+        <h2>P1 — Evolución de la demanda de energía</h2>
+        <p>
+          El siguiente <b>gráfico de líneas interactivo</b> desarrollado en <a href="https://www.datawrapper.de/" target="_blank" rel="noopener">Datawrapper</a> muestra la evolución anual de la demanda de energía activa (GWh-demanda) de los ocho departamentos ZNI de Colombia con mayor demanda durante los últimos seis años. Se limita al top 8 para evitar el efecto «gráfico espagueti», las líneas ilegibles y la superposición ilegible de etiquetas de los departamentos con valores muy bajos; un valor agregado de Datawrapper es que, en los gráficos de líneas, al pasar el cursor sobre cada línea se resalta la serie correspondiente, permitiendo mayor legibilidad sobre el dataset graficado, destacando con la propiedad preatentiva del color al atenuar el color de todas las series con excepción de la seleccionada.
+        </p>
+
+        <figure class="viz">
+          <div class="center">
+            <iframe title="Evolución anual de la demanda de Energía Activa por Departamento ZNI y Año en GWhD" aria-label="Line chart" id="datawrapper-chart-wSgqY" src="https://datawrapper.dwcdn.net/wSgqY/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="463" data-external="1"></iframe>
+          </div>
+          <figcaption>Fig. 2 — Gráfico de líneas (Datawrapper): evolución anual de la demanda de energía activa, top 8 departamentos ZNI, 2020–2025. Fuente: Elaboración propia con datos del CNM–IPSE.</figcaption>
+        </figure>
+
+        <div class="obs">
+          <span class="obs-label">Observaciones</span>
+          San Andrés y Providencia, con solo dos localidades monitoreadas, concentra más de la mitad de la demanda de las ZNI y marca la forma de la curva agregada nacional: su caída entre 2022 y 2024 (de 220,2 a 148,5 GWhD) y su fuerte recuperación en 2025 (242,5 GWhD) no se replican en el resto de territorios. Amazonas, Vichada, Chocó, Guainía y Vaupés muestran, en cambio, un crecimiento sostenido y estable de la demanda a lo largo del
+          periodo.
+        </div>
+
+        <p>
+          Para comparar los 18 departamentos sin que la escala de San Andrés oculte a los demás, el siguiente <b>gráfico de barras divergentes</b> desarrollado en <a href="https://www.datawrapper.de/" target="_blank" rel="noopener">Datawrapper</a> presenta la variación porcentual de la demanda de energía activa entre 2020 y 2025. Se aprovechan las propiedades preatentivas de longitud y color: el total nacional ZNI se destaca en naranja y las barras se ordenan del mayor crecimiento al mayor decrecimiento.
+        </p>
+
+        <figure class="viz">
+          <iframe title="Variación porcentual del Crecimiento de la Demanda de Energía Activa por Departamento ZNI: 2020 vs 2026" aria-label="Bar Chart" id="datawrapper-chart-izvyS" src="https://datawrapper.dwcdn.net/izvyS/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="580" data-external="1"></iframe>
+          <figcaption>Fig. 3 — Barras divergentes (Datawrapper): variación porcentual de la demanda de energía activa por departamento, 2020 vs 2025. El total nacional ZNI se resalta en naranja. Fuente: Elaboración propia con datos del CNM–IPSE.</figcaption>
+        </figure>
+
+        <div class="obs">
+          <span class="obs-label">Observaciones</span>
+          El gráfico de barras permite observar que la demanda agregada de las ZNI creció un <b>+57,8&nbsp;%</b> en el periodo. Valle del Cauca (+276&nbsp;%), Guaviare (+129&nbsp;%) y San Andrés (+91&nbsp;%) lideran el crecimiento, mientras que Nariño (−48&nbsp;%), Cauca (−46,5&nbsp;%) y Antioquia (−87&nbsp;%) decrecen. El caso extremo es Casanare (−100&nbsp;%), lo cual se debe a que su única localidad ZNI con telemetría se interconectó al SIN en 2023 y dejó de ser objeto de monitoreo del CNM. En otros departamentos, la variación porcentual puede estar influida imperceptiblemente por la inclusión o exclusión de localidades en las ZNI (y la correspondiente instalación o retiro de sistemas de telemetría)debido a que anualmente se interconectan menos de 3 localidades y se instalan +35 sistemas de telemetría en nuevas localidades, pero como se mencionó previamente, la participación de la demanda de energía de estas nuevas localidades en el total nacional es muy pequeña frente a los sistemas de telemetría ya instalados, por lo tanto, la visualización logra evidenciar el aumento o disminución real de la prestación del servicio en las localidades de las ZNI.
+        </div>
+
+        <h2>P2 — Disponibilidad del servicio: horas promedio diarias</h2>
+        <p>
+          Visualizar la cantidad de energía no basta para describir la prestación del servicio: importa también <b>cuántas horas al día</b> disponen de electricidad los usuarios de las localidades ZNI. El siguiente <b>gráfico de flechas (arrow plot)</b> desarrollado en <a href="https://www.datawrapper.de/" target="_blank" rel="noopener">Datawrapper</a>, compara las horas promedio anuales de prestación por departamento entre 2020 y 2026, ordenado desde la mayor variación positiva hasta la mayor variación negativa.
+        </p>
+
+        <figure class="viz">
+          <iframe title="Horas Promedio de Prestación del Servicio de 2020 vs 2025" aria-label="Arrow Plot" id="datawrapper-chart-RtWMI" src="https://datawrapper.dwcdn.net/RtWMI/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="533" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+          <figcaption>Fig. 4 — Gráfico de flechas (Datawrapper): horas promedio diarias de prestación del servicio por departamento, transición 2020 → 2026, ordenado por variación. Fuente: Elaboración propia con datos del CNM–IPSE.</figcaption>
+        </figure>
+
+        <div class="obs">
+          <span class="obs-label">Observaciones</span>
+          Bolívar presenta la mayor mejora: pasa de cerca de 8 horas diarias en 2020 a cerca de 12 en 2026. San Andrés y Meta alcanzan y consolidan las 24 horas continuas, y Vaupés, Guainía y Nariño también avanzan. En el extremo opuesto, Chocó retrocede de 14 a 12,2 horas y Caquetá de 9,4 a 8.
+          Casanare cae de 5,25 a 0 horas por su interconexión al SIN en 2023 (deja de ser reportada por el CNM, no de recibir servicio), y el dato de La Guajira en enero de 2026 (1 hora) es un dato que sí es verídico, aunque puede parecer anómalo, que corresponde a la lectura mensual de la única localidad que se monitorea que es Cabo de la Vela, localidad afectada por fallas en la distribución que impidieron prestar el servicio durante la mayor parte del tiempo.
+          La conclusión de fondo: <b>la brecha territorial no se cierra</b> ya que, como se observa el la visualización, mientras la Orinoquía, Amazonía y San Andrés consolidan jornadas de 18 a 24 horas, los departamentos del litoral Pacífico como Cauca, Nariño y Valle del Cauca permanecen estancados entre 6 y 8 horas diarias tras seis años de
+          monitoreo.
+        </div>
+
+        <h2>P3 — Calidad de la energía y rendimiento de la generación</h2>
+        <p>
+          El <b>factor de potencia (FP)</b> relaciona la energía activa (la que realiza trabajo útil) con la energía reactiva (la que circula por la red eléctrica sin transformarse en trabajo) y es un indicador del rendimiento de los sistemas de generación y de la calidad de la energía entregada. El siguiente <b>gráfico combinado</b> (columnas + línea) e interactivo desarrollado en <a href="https://workspace.google.com/products/sheets/" target="_blank" rel="noopener">Google Sheets</a> muestra la evolución anual agregada de las ZNI: las columnas (eje izquierdo) representan la energía activa y la reactiva acumuladas anualmente, y la línea (eje derecho) representa el factor de potencia promedio anual.
+        </p>
+
+        <figure class="viz">
+          <div class="center">
+            <iframe width="843" height="501" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBE6uwKfw4NCszdhIIJIUnE7mQVPdizQVGlocFENOoTeMA_by0XsivzZqi67c1PCiWqekg55ND8eWu/pubchart?oid=1464806014&amp;format=interactive"></iframe>
+          </div>
+          <figcaption>Fig. 5 — Gráfico combinado (Google Sheets): energía activa y reactiva anuales (columnas, eje izquierdo, GWhD/GVARhD) y factor de potencia promedio anual (línea, eje derecho, p.u.), ZNI 2020–2025. El eje izquierdo muestra dos variables con magnitud de medida distinta, aún así, en el contexto de energía eléctrica se puede compartir este eje de escala y magnitud dado que la naturaleza de las variables es el mismo, energía. El eje derecho se acota entre 0,90 y 0,94 para apreciar la variación de la línea de tendencia. Fuente: Elaboración propia con datos del CNM–IPSE.</figcaption>
+        </figure>
+
+        <div class="obs">
+          <span class="obs-label">Observaciones</span>
+          A nivel agregado, el gráfico permite visualizar que el factor de potencia mejora levemente: pasa de 0,9233 en 2020 a 0,9359 en 2025, con su punto más bajo en 2023 (0,9216).
+          La energía reactiva crece a menor ritmo que la activa (+21&nbsp;% frente a +58&nbsp;%), lo que indica que la calidad de la energía entregada <b>no se está deteriorando</b> con el envejecimiento de los equipos, sino mejorando de manera moderada, lo cual se puede explicar por la renovación o mantenimiento preventivo/correctivo de la infraestructura de generación y la compensación reactiva. La caída de la energía activa en 2023–2024 es atribuible a la contracción de la generación del departamento de San Andrés observada en la Fig. 2, no a una menor demanda del resto de las ZNI.
+        </div>
+
+        <p>
+          La mejora agregada, sin embargo, no es homogénea. El siguiente <b>gráfico de dispersión</b> dinámico e interactivo desarrollado en <a href="https://www.microsoft.com/es-es/power-platform/products/power-bi" target="_blank" rel="noopener">Microsoft Power BI</a> desciende a la granularidad de cada localidad ZNI con datos disponibles y agregados anualmente desde 2020 hasta 2025 y permite identificar, con el detalle de cada punto en su tooltip, las localidades cuyo factor de potencia se aleja del valor de referencia, permitiendo tomar deciciones como viabilizar visita técnica de mantenimiento preventivo/correctivo a la infraestructura de generación eléctrica, o para gestionar capacitaciones para las comunidades con el objetivo de  concientizar sobre el uso correcto y óptimo de la energía y de la red eléctrica.
+        </p>
+
+        <figure class="viz">
+          <div class="center">
+            <iframe title="CNM_EvolucionFP&EAenZNI2020-26" width="1024" height="612" src="https://app.powerbi.com/view?r=eyJrIjoiNGFhM2E3YTItNzA5ZS00NjBiLWI2NmUtOGM2MDlmODE5ZjllIiwidCI6ImU0MzcwMGMzLTAwNzktNDczNS05MjZkLWI4MjM0MGNhMjgwNCIsImMiOjR9" frameborder="0" allowFullScreen="true"></iframe>
+          </div>
+          <figcaption>Fig. 6 — Gráfico de dispersión dinámico e interactivo (Power BI): factor de potencia y Energía Activa por localidad ZNI, 2020 a 2025. Fuente: Elaboración propia con datos del CNM–IPSE.</figcaption>
+        </figure>
+
+        <div class="obs">
+          <span class="obs-label">Observaciones</span>
+          El gráfico dinámico e interactivo permite evidenciar que la mayoría de las localidades ha opera históricamente con Factores de potencia entre 0,90 y 1,0; no obstante, para datos más recientes con vigencia 2025 se identifica un grupo por debajo de 0,90 concentrado en la costa
+          Pacífica caucano (Localdiades ZNI en los municipios de Timbiquí, López de Micay y Guapi, con valores entre 0,83 y 0,89), coherente con el deterioro relativo del departamento del Cauca observado en los agregados anuales, asimismo se observan datos más drásticos como los registrados por las localidade de Las Mercedes (FP de 0,26 en 2025), Guineal (FP de 0,68 en 2025) y Orpua (FP de 0,76 en 2025). Estos puntos señalan localidades candidatas a intervención (compensación reactiva o mantenimiento correctivo/preventivo de los equipos de generación eléctrica) y muestran cómo la telemetría permite focalizar las inversiones a nivel de localidad.
+        </div>
+      </section>
+
+      <section id="conclusiones">
+        <p class="eyebrow">05 · Conclusiones</p>
+        <h2>Conclusiones</h2>
+        <p>
+          Con seis años de telemetría publicada, los datos del CNM permiten responder las tres preguntas planteadas. <b>(P1)</b> La demanda de energía en las ZNI crece con fuerza (+57,8&nbsp;% entre 2020 y 2025, de 277 a 438 GWhD), pero de forma muy concentrada: San Andrés y Providencia, con solo dos localidades, explica más de la mitad de la demanda y de su variación interanual, mientras que en el litoral Pacífico (Departamentos de Nariño y Cauca) la demanda decrece. <b>(P2)</b> La disponibilidad del servicio mejora en la mayoría de los departamentos con avances destacables como en Bolívar y la consolidación de las 24 horas en San Andrés y Meta, pero <b>la brecha territorial no se cierra</b>: el Pacífico permanece estancado entre 6 y 8 horas diarias de servicio. <b>(P3)</b> La calidad de la energía, vista en el factor de potencia, no se deteriora con el tiempo sino que mejora levemente a nivel agregado (0,923 → 0,936), aunque de manera desigual: las localidades costeras del Cauca operan aún con FP inferiores a 0,90.
+        </p>
+        <p>
+          En síntesis, la historia que cuentan los datos es la de una prestación del servicio que crece y mejora en promedio, pero cuyos avances se concentran en los territorios ya favorecidos; el litoral Pacífico acumula una triple precariedad con menos horas de servicio, demanda decreciente y peor factor de potencia que la telemetría del CNM permite ahora cuantificar, localizar y priorizar.
+        </p>
+      </section>
+
+      <section id="teoria">
+        <p class="eyebrow">06 · Aspectos teóricos</p>
+        <h2>Aspectos teóricos</h2>
+        <p>
+          La visualización de datos es una de las competencias más importantes de un científico de datos: la forma más efectiva de transmitir conocimiento son las imágenes, y las visualizaciones deben lograr que el mensaje sea claro y eficaz. En este trabajo se seleccionó cada tipo de gráfico según la tarea de visualización que resuelve: <b>evolución</b> (líneas y gráfico combinado), <b>comparación</b> (barras divergentes y gráfico de flechas), <b>relación y distribución</b> (dispersión) y <b>composición con contexto geográfico</b> (cuadro de mando con mapa).
+        </p>
+        <p>
+          Se hizo un uso deliberado de las propiedades preatentivas como el color y longitud de los elementos visuales para destacar el total nacional en las barras divergentes, posición y pendiente en el gráfico de flechas, y se aplicaron los principios de integridad de la visualización: las barras y columnas parten de cero, el acotamiento del eje del factor de potencia se declara explícitamente en la leyenda, y las particularidades de los datos (San Andrés, Casanare, la lectura anómala de La Guajira) se documentan como notas junto a cada gráfico en lugar de ocultarse. Para evitar los «gráficos espagueti» se limitó el gráfico de líneas al top 8 y se delegó el detalle restante a la interactividad (tooltips, resaltado al pasar el cursor y filtros del cuadro de mando).
+        </p>
+      </section>
+
+      <section id="herramientas">
+        <p class="eyebrow">07 · Herramientas</p>
+        <h2>Gráficos y herramientas empleadas</h2>
+        <p>
+          <b>Power BI</b>: herramienta de inteligencia de negocios de Microsoft empleada tanto para el cuadro de mando interactivo que vincula el mapa de localidades con los gráficos de tipo de medición, clasificación político-administrativa y usuarios mediante filtros cruzados, como para el diagrama de dispersión dinámico e interactivo que presenta la evolución anual del factor de potencia y de la demanda de energía activa en cada una de las localidades de las ZNI desde 2020 hasta 2025.
+        </p>
+        <p>
+          <b>Datawrapper</b>: plataforma de edición de gráficos orientada a la publicación, empleada por su capacidad para representar metainformación vinculada a los gráficos (títulos, descripciones, fuentes, tooltips) y por la flexibilidad para personalizar sus elementos. Con ella se construyeron el gráfico de líneas, las barras divergentes y el gráfico de flechas.
+        </p>
+        <p>
+          <b>Google Sheets</b>: hoja de cálculo web de Google, empleada para las tablas dinámicas de agregación y para el gráfico combinado interactivo de columnas y línea con doble eje.
+        </p>
+      </section>
+
+      <section id="fuentes">
+        <p class="eyebrow">08 · Fuentes</p>
+        <h2>Datos consultados</h2>
+        <p>
+          Dataset original: <a href="https://www.datos.gov.co/Minas-y-Energ-a/Estado-de-la-prestaci-n-del-servicio-de-energ-a-en/3ebi-d83g/data_preview" target="_blank" rel="noopener">Estado de la prestación del servicio de energía en las ZNI</a> Datos Abiertos de Colombia, publicado por el CNM–IPSE (muestreo mensual, enero 2020 – enero 2026, más de 80 localidades por mes). Los datos
+          procesados (tablas dinámicas de agregación por departamento y año, cálculo del factor de potencia y georreferenciación de localidades a enero de 2026) son de elaboración propia a partir del dataset original.
+        </p>
+      </section>
+
+      <footer>
+        Leonardo Suarez Medina · 08MBID Visualización de Datos · Datos: CNM – IPSE / Datos Abiertos de Colombia · 2026
+      </footer>
+    </main>
+
+    <script type="text/javascript">
+      (function () {
+        window.addEventListener("message", function (e) {
+          if (e.data["datawrapper-height"] !== undefined) {
+            var iframes = document.querySelectorAll("iframe");
+            for (var key in e.data["datawrapper-height"]) {
+              for (var i = 0; i < iframes.length; i++) {
+                if (iframes[i].contentWindow === e.source) {
+                  iframes[i].style.height = e.data["datawrapper-height"][key] + "px";
+                }
+              }
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
